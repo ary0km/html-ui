@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""规则检查器测试：python3 tests/run_tests.py
+每个用例声明期望不通过的规则编号；期望为空表示所有自动检查都应通过（可含需人工确认）。"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+import check  # noqa: E402
+
+CASES = [
+    # (文件, 期望不通过的规则编号, 期望退出码)
+    ("cases/pass_baseline.html", [], 0),
+    ("../template.html", [], 0),
+    ("cases/bad_high_sat_red.html", [2], 1),
+    ("cases/bad_named_green.html", [2], 1),
+    ("cases/bad_many_colors.html", [2], 1),
+    ("cases/bad_sans_dark.html", [1], 1),
+    ("cases/bad_clutter.html", [3], 1),
+    ("cases/bad_long_title.html", [4], 1),
+    ("cases/bad_no_header.html", [4], 1),
+    ("cases/bad_notes_not_bottom.html", [5], 1),
+]
+
+
+def main():
+    ok_all = True
+    for rel, expect_fail, expect_code in CASES:
+        path = os.path.normpath(os.path.join(HERE, rel))
+        out = check.check(path)
+        failed = sorted(r["编号"] for r in out["规则"] if r["结果"] == check.FAIL)
+        code = 1 if failed else 0
+        good = failed == sorted(expect_fail) and code == expect_code
+        ok_all &= good
+        status = "，".join("规则%d %s" % (r["编号"], r["结果"]) for r in out["规则"])
+        print("%s %s\n    期望不通过：%s；实际不通过：%s；退出码 %d\n    %s" % (
+            "✓" if good else "✗", os.path.relpath(path, ROOT),
+            expect_fail or "无", failed or "无", code, status))
+    # 命令行退出码
+    import subprocess
+    for rel, _, expect_code in (CASES[0], CASES[2]):
+        p = subprocess.run([sys.executable, os.path.join(ROOT, "check.py"), os.path.join(HERE, rel)],
+                           capture_output=True, text=True)
+        good = p.returncode == expect_code
+        ok_all &= good
+        print("%s 命令行 check.py %s 退出码 %d（期望 %d）" % ("✓" if good else "✗", rel, p.returncode, expect_code))
+    print("\n测试%s" % ("全部通过" if ok_all else "有失败"))
+    return 0 if ok_all else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
