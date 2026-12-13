@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>多级离心供水泵选型</title>
+<style>
+  :root{--paper:#f4f0e6;--ink:#2e2c28;--ink2:#5c5850;--ink3:#8a857a;--line:#d8d1c2;
+        --blue:#6f8699;--orange:#c49a72;--orange-l:#e6d5c2;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);
+       font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:16px;line-height:1.7;
+       background-image:radial-gradient(ellipse 60% 30% at 15% 8%,rgba(111,134,153,.10),transparent 70%),
+                        radial-gradient(ellipse 50% 25% at 85% 4%,rgba(196,154,114,.12),transparent 70%);}
+  .page{width:1280px;margin:0 auto;padding:0 72px 48px}
+  header{position:relative;padding:64px 0 36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+  header svg.mtn{position:absolute;right:0;bottom:0;width:620px;height:180px}
+  h1{font-size:44px;font-weight:600;letter-spacing:.18em}
+  .seal{display:inline-block;margin-left:18px;vertical-align:middle;width:34px;height:34px;line-height:30px;
+        text-align:center;font-size:18px;color:var(--orange);border:2px solid var(--orange);border-radius:3px;letter-spacing:0}
+  h2{font-size:21px;font-weight:600;letter-spacing:.12em;margin:44px 0 18px;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:4px;height:20px;background:var(--blue);opacity:.8}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .cond{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .cond div{background:rgba(244,240,230,.85);padding:14px 18px}
+  .cond dt{font-size:13px;color:var(--ink3);letter-spacing:.08em}
+  .cond dd{font-size:20px}
+  .cond dd small{font-size:14px;color:var(--ink2);margin-left:3px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink);padding:10px 8px;text-align:center;letter-spacing:.04em}
+  td{padding:11px 8px;text-align:center;border-bottom:1px solid var(--line)}
+  td:first-child,th:first-child{text-align:left;padding-left:14px}
+  tr.rec td{background:var(--orange-l);font-weight:600}
+  .ok{color:var(--blue)} .no{color:#9a6f4a}
+  .two{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+  .rec-box{border-left:3px solid var(--orange);padding:4px 0 4px 22px}
+  .rec-box .model{font-size:30px;letter-spacing:.06em}
+  .rec-box p{margin-top:10px;color:var(--ink2)}
+  .rec-box ol{margin:8px 0 0 20px;color:var(--ink2)}
+  .chart{background:rgba(255,253,248,.5);border:1px solid var(--line);padding:12px}
+  .legend{display:flex;gap:24px;font-size:13px;color:var(--ink2);justify-content:center;margin-top:4px}
+  .legend i{display:inline-block;width:26px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+  footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);line-height:1.9}
+  footer b{color:var(--ink2);font-weight:600;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <svg class="mtn" viewBox="0 0 620 180" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8699" stop-opacity=".38"/><stop offset="1" stop-color="#6f8699" stop-opacity="0"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2c28" stop-opacity=".30"/><stop offset="1" stop-color="#2e2c28" stop-opacity="0"/></linearGradient></defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fm"><rect width="620" height="180" fill="url(#fade)"/></mask>
+    <g mask="url(#fm)"><path d="M0 140 C60 120 90 80 140 92 C180 100 210 60 260 70 C310 80 330 40 380 58 C430 76 470 50 520 78 C560 100 590 96 620 110 L620 180 L0 180Z" fill="url(#m1)"/>
+    <path d="M60 180 C120 150 170 128 230 136 C290 144 320 100 380 112 C440 124 470 96 530 118 C570 132 600 130 620 140 L620 180Z" fill="url(#m2)"/></g>
+  </svg>
+  <h1>多级离心供水泵选型<span class="seal">选</span></h1>
+</header>
+
+<h2>设计条件</h2>
+<dl class="cond">
+  <div><dt>设计流量 Q</dt><dd>80<small>m³/h</small></dd></div>
+  <div><dt>设计扬程 H</dt><dd>120<small>m</small></dd></div>
+  <div><dt>输送介质</dt><dd>清水</dd></div>
+  <div><dt>水温</dt><dd>20<small>℃（ρ≈998 kg/m³）</small></dd></div>
+  <div><dt>装置汽蚀余量 NPSHa</dt><dd>6.5<small>m</small></dd></div>
+  <div><dt>泵型</dt><dd style="font-size:18px">立式多级离心泵</dd></div>
+  <div><dt>运行方式</dt><dd style="font-size:18px">变频恒压，一用一备</dd></div>
+  <div><dt>电源</dt><dd style="font-size:18px">380 V，50 Hz</dd></div>
+</dl>
+
+<h2>候选泵比较（额定点参数）</h2>
+<table>
+  <tr><th>型号</th><th>级数</th><th>流量<br>m³/h</th><th>扬程<br>m</th><th>效率<br>%</th><th>轴功率<br>kW</th><th>配套功率<br>kW</th><th>转速<br>r/min</th><th>NPSHr<br>m</th><th>校核结论</th></tr>
+  <tr><td>CDL85-19×6</td><td>6</td><td>85</td><td>114</td><td>72.0</td><td>36.6</td><td>45</td><td>2950</td><td>3.0</td><td class="no">扬程不足</td></tr>
+  <tr class="rec"><td>CDL85-19×7　推荐</td><td>7</td><td>85</td><td>133</td><td>76.0</td><td>40.5</td><td>45</td><td>2950</td><td>3.2</td><td class="ok">满足</td></tr>
+  <tr><td>CDL120-20×6</td><td>6</td><td>120</td><td>120</td><td>75.0</td><td>52.2</td><td>75</td><td>2950</td><td>3.8</td><td class="ok">满足，偏大</td></tr>
+  <tr><td>D85-45×3</td><td>3</td><td>85</td><td>135</td><td>72.0</td><td>43.3</td><td>55</td><td>2950</td><td>4.0</td><td class="ok">满足，占地大</td></tr>
+</table>
+
+<h2>推荐方案</h2>
+<div class="two">
+  <div class="rec-box">
+    <div class="model">CDL85-19×7</div>
+    <p>立式多级离心泵，7 级，配套电机 45 kW，共 2 台（一用一备）。</p>
+    <ol>
+      <li>额定扬程 133 m，高于设计 120 m，留有约 10% 裕量，变频可下调至工况点。</li>
+      <li>额定流量 85 m³/h 接近设计 80 m³/h，工况点落在高效区附近。</li>
+      <li>在满足要求的候选泵中效率最高（76%），轴功率与配套功率最小。</li>
+      <li>NPSHr 3.2 m，NPSHa 6.5 m，汽蚀裕量充足。</li>
+      <li>立式结构占地小，适合泵房布置。</li>
+    </ol>
+  </div>
+  <div>
+    <div class="chart">
+      <svg viewBox="0 0 560 330" width="100%" font-family="Noto Serif CJK SC,serif" font-size="12" fill="#5c5850">
+        <g stroke="#d8d1c2" stroke-width="1">
+          <path d="M60 40H520M60 100H520M60 160H520M60 220H520M60 280H520"/>
+          <path d="M60 40V280M152 40V280M244 40V280M336 40V280M428 40V280M520 40V280"/>
+        </g>
+        <path d="M60 40V280H520" stroke="#2e2c28" fill="none"/>
+        <path d="M60 46 C150 52 250 66 330 92 C400 114 470 154 520 200" stroke="#6f8699" stroke-width="2.4" fill="none"/>
+        <path d="M60 256 C130 170 210 70 300 52 C370 38 450 100 520 222" stroke="#c49a72" stroke-width="2.4" fill="none"/>
+        <path d="M305 109V280M60 109H305" stroke="#2e2c28" stroke-dasharray="4 4" stroke-width="1"/>
+        <circle cx="305" cy="109" r="5" fill="#2e2c28"/>
+        <text x="322" y="215" fill="#2e2c28">设计点 80 m³/h，120 m</text>
+        <circle cx="321" cy="90" r="4.5" fill="none" stroke="#6f8699" stroke-width="2"/>
+        <g text-anchor="middle"><text x="60" y="298">0</text><text x="152" y="298">30</text><text x="244" y="298">60</text><text x="336" y="298">90</text><text x="428" y="298">120</text><text x="520" y="298">150</text></g>
+        <text x="290" y="320" text-anchor="middle">流量 Q / (m³/h)</text>
+        <g text-anchor="end"><text x="52" y="284">0</text><text x="52" y="224">42</text><text x="52" y="164">84</text><text x="52" y="104">126</text><text x="52" y="44">168</text></g>
+        <g text-anchor="start"><text x="528" y="284">0</text><text x="528" y="224">20</text><text x="528" y="164">40</text><text x="528" y="104">60</text><text x="528" y="44">80</text></g>
+        <text x="14" y="160" transform="rotate(-90 14 160)" text-anchor="middle">扬程 H / m</text>
+        <text x="550" y="160" transform="rotate(90 550 160)" text-anchor="middle">效率 η / %</text>
+      </svg>
+      <div class="legend"><span><i style="border-color:#6f8699"></i>Q–H 曲线</span><span><i style="border-color:#c49a72"></i>效率曲线</span><span>○ 额定点　● 设计点</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <b>备注</b><br>
+  1. 本页为界面测试示例，泵参数为示意数据，不代表任何厂家样本，实际选型以厂家性能曲线及样本为准。<br>
+  2. 轴功率按 P = ρgQH / η 计算（ρ = 998 kg/m³，额定点参数），配套功率按电机标准功率等级向上选取。<br>
+  3. 性能曲线为示意，仅表达变化趋势。
+</footer>
+</div>
+</body>
+</html>

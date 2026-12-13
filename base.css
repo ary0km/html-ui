@@ -1,0 +1,26 @@
+/* HTML UI 规则 · 基础样式（南宋水墨风，低饱和橙蓝）
+   用法：<link rel="stylesheet" href="base.css">，页面结构见 template.html */
+:root{
+  --paper:#f4f0e6; --ink:#2e2c28; --ink2:#5c5850; --ink3:#8a857a; --line:#d8d1c2;
+  --blue:#6f8699; --orange:#c49a72; --orange-deep:#9a6f4a; --orange-light:#e6d5c2;
+  --serif:"Noto Serif CJK SC","Songti SC",SimSun,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.7;
+  background-image:radial-gradient(ellipse 60% 30% at 15% 8%,rgba(111,134,153,.10),transparent 70%),
+                   radial-gradient(ellipse 50% 25% at 85% 4%,rgba(196,154,114,.12),transparent 70%)}
+.page{max-width:1280px;margin:0 auto;padding:0 72px 48px}
+header{padding:64px 0 36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+h1{font-size:44px;font-weight:600;letter-spacing:.18em}
+.seal{display:inline-block;margin-left:18px;vertical-align:middle;width:34px;height:34px;line-height:30px;
+  text-align:center;font-size:18px;color:var(--orange);border:2px solid var(--orange);border-radius:3px;letter-spacing:0}
+h2{font-size:21px;font-weight:600;letter-spacing:.12em;margin:44px 0 18px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:4px;height:20px;background:var(--blue);opacity:.8}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink);padding:10px 8px;text-align:left}
+td{padding:11px 8px;border-bottom:1px solid var(--line)}
+.blue{color:var(--blue)} .orange{color:var(--orange-deep)}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);line-height:1.9}
+footer b{color:var(--ink2);font-weight:600;margin-right:8px}
