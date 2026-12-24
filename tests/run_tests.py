@@ -45,6 +45,18 @@ def main():
         good = p.returncode == expect_code
         ok_all &= good
         print("%s 命令行 check.py %s 退出码 %d（期望 %d）" % ("✓" if good else "✗", rel, p.returncode, expect_code))
+    # 模板应展示推荐组件，且 rules.json 记录了推荐组件
+    import json
+    tpl = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+    css = open(os.path.join(ROOT, "base.css"), encoding="utf-8").read()
+    rules = json.load(open(os.path.join(ROOT, "rules.json"), encoding="utf-8"))
+    need = ['class="sub"', 'class="meta"', 'class="status"', 'class="mtn"', 'class="act"',
+            'class="chips"', 'class="chip"', 'aria-pressed="true"', 'class="slider"', '<output']
+    missing = [n for n in need if n not in tpl] + [c for c in (".sub", ".meta", ".status", ".mtn", ".act", ".chips", ".chip", ".slider") if c not in css]
+    good = not missing and len(rules.get("推荐组件", {}).get("组件", [])) == 5
+    ok_all &= good
+    print("%s 推荐组件：模板与 base.css 含全部组件%s；rules.json 记录 %d 个" % (
+        "✓" if good else "✗", "" if not missing else "，缺少 %s" % missing, len(rules.get("推荐组件", {}).get("组件", []))))
     print("\n测试%s" % ("全部通过" if ok_all else "有失败"))
     return 0 if ok_all else 1
 

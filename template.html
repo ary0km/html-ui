@@ -2,22 +2,50 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>项目标题</title>
+<title>水泵工况参数</title>
 <link rel="stylesheet" href="base.css">
 </head>
 <body>
 <div class="page">
 <header>
-  <h1>项目标题<span class="seal">记</span></h1>
+  <svg class="mtn" viewBox="0 0 620 180" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8699" stop-opacity=".38"/><stop offset="1" stop-color="#6f8699" stop-opacity="0"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2c28" stop-opacity=".30"/><stop offset="1" stop-color="#2e2c28" stop-opacity="0"/></linearGradient></defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fm"><rect width="620" height="180" fill="url(#fade)"/></mask>
+    <g mask="url(#fm)"><path d="M0 140 C60 120 90 80 140 92 C180 100 210 60 260 70 C310 80 330 40 380 58 C430 76 470 50 520 78 C560 100 590 96 620 110 L620 180 L0 180Z" fill="url(#m1)"/>
+    <path d="M60 180 C120 150 170 128 230 136 C290 144 320 100 380 112 C440 124 470 96 530 118 C570 132 600 130 620 140 L620 180Z" fill="url(#m2)"/></g>
+  </svg>
+  <h1>水泵工况参数<span class="seal">例</span></h1>
+  <p class="sub">按设计流量与管路特性，查看泵的运行工况。</p>
+  <p class="meta">多级离心泵 / 额定流量 80 m³/h / 额定扬程 120 m</p>
+  <p class="status">本地就绪</p>
 </header>
 
-<h2>小节标题</h2>
-<p>正文内容。</p>
+<h2>起始条件</h2>
+<div class="chips" id="presets">
+  <button class="chip" type="button" aria-pressed="true" data-q="80" data-h="20">标准供水</button>
+  <button class="chip" type="button" aria-pressed="false" data-q="60" data-h="45">高静扬程</button>
+  <button class="chip" type="button" aria-pressed="false" data-q="40" data-h="12">低流速校验</button>
+</div>
+
+<h2>管路参数<button class="act" id="reset" type="button">↺ 恢复默认</button></h2>
+<label class="slider">流量 Q / (m³/h)<output id="qv">80</output>
+  <input id="q" type="range" min="20" max="120" step="5" value="80"></label>
+<label class="slider">静扬程 H₀ / m<output id="hv">20</output>
+  <input id="h" type="range" min="0" max="60" step="1" value="20"></label>
 
 <footer>
   <b>备注</b><br>
-  1. 备注关键信息。
+  1. 本页为界面模板示例，参数为示意数据。
 </footer>
 </div>
+<script>
+const $ = id => document.getElementById(id);
+const chips = [...document.querySelectorAll(".chip")];
+const show = () => { $("qv").value = $("q").value; $("hv").value = $("h").value; };
+const pick = c => chips.forEach(x => x.setAttribute("aria-pressed", x === c));
+chips.forEach(c => c.onclick = () => { $("q").value = c.dataset.q; $("h").value = c.dataset.h; pick(c); show(); });
+["q", "h"].forEach(id => $(id).oninput = () => { pick(null); show(); });
+$("reset").onclick = () => chips[0].click();
+</script>
 </body>
 </html>

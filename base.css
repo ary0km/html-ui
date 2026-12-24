@@ -10,7 +10,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size
   background-image:radial-gradient(ellipse 60% 30% at 15% 8%,rgba(111,134,153,.10),transparent 70%),
                    radial-gradient(ellipse 50% 25% at 85% 4%,rgba(196,154,114,.12),transparent 70%)}
 .page{max-width:1280px;margin:0 auto;padding:0 72px 48px}
-header{padding:64px 0 36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+header{position:relative;padding:64px 0 36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
 h1{font-size:44px;font-weight:600;letter-spacing:.18em}
 .seal{display:inline-block;margin-left:18px;vertical-align:middle;width:34px;height:34px;line-height:30px;
   text-align:center;font-size:18px;color:var(--orange);border:2px solid var(--orange);border-radius:3px;letter-spacing:0}
@@ -24,3 +24,29 @@ td{padding:11px 8px;border-bottom:1px solid var(--line)}
 .blue{color:var(--blue)} .orange{color:var(--orange-deep)}
 footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);line-height:1.9}
 footer b{color:var(--ink2);font-weight:600;margin-right:8px}
+
+/* 页眉：副标题、元数据行（/ 分隔）与小圆点状态 */
+.sub{margin-top:14px;color:var(--ink2);font-size:18px}
+.meta{margin-top:10px;color:var(--ink2)}
+.status{display:flex;align-items:center;gap:9px;margin-top:6px;color:var(--ink2);font-size:15px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+/* 页眉右侧淡墨远山点缀（同水泵选型页） */
+header svg.mtn{position:absolute;right:0;bottom:0;width:620px;height:180px;pointer-events:none}
+
+/* 区块标题右侧轻操作：放在 h2 内最后 */
+.act{order:1;margin-left:12px;padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:14px;letter-spacing:.06em;color:var(--ink2)}
+.act:hover{color:var(--orange-deep)}
+
+/* 快捷预设小按钮 */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{padding:4px 14px;border:1px solid var(--line);border-radius:6px;background:rgba(255,253,248,.5);
+  font:inherit;font-size:15px;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{border-color:var(--blue);background:rgba(111,134,153,.14);color:var(--ink)}
+
+/* 滑块：参数名居左、数值居右，下方细轨道 */
+.slider{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;margin:18px 0 26px;max-width:720px}
+.slider output{color:var(--orange-deep);font-weight:600}
+.slider input{grid-column:1/-1;width:100%;height:18px;accent-color:var(--blue);cursor:pointer}
