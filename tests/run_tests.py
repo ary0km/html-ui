@@ -57,6 +57,34 @@ def main():
     ok_all &= good
     print("%s 推荐组件：模板与 base.css 含全部组件%s；rules.json 记录 %d 个" % (
         "✓" if good else "✗", "" if not missing else "，缺少 %s" % missing, len(rules.get("推荐组件", {}).get("组件", []))))
+    # LICENSE 须存在且含 MIT；rules.json 须含 v1.2.0 使用边界字段
+    license_path = os.path.join(ROOT, "LICENSE")
+    license_ok = os.path.isfile(license_path)
+    license_text = open(license_path, encoding="utf-8").read() if license_ok else ""
+    good = license_ok and "MIT" in license_text
+    ok_all &= good
+    print("%s LICENSE：%s" % ("✓" if good else "✗", "存在且含 MIT 字样" if good else "缺少 LICENSE 或不含 MIT"))
+    bounds = rules.get("使用边界") or {}
+    eggs = bounds.get("可选彩蛋") or {}
+    copyright_bounds = bounds.get("版权边界") or {}
+    widescreen = rules.get("宽屏排版") or {}
+    need_bounds = [
+        widescreen.get("容器宽度"),
+        widescreen.get("纵向留白"),
+        widescreen.get("图表标题"),
+        widescreen.get("SVG文字"),
+        eggs.get("位置"),
+        eggs.get("禁止位置"),
+        eggs.get("同屏上限"),
+        eggs.get("配色"),
+        copyright_bounds.get("第三方版权角色"),
+        copyright_bounds.get("公开仓库"),
+        copyright_bounds.get("对外发布"),
+    ]
+    good = all(need_bounds) and eggs.get("同屏上限") == 2
+    ok_all &= good
+    print("%s 使用边界：rules.json 含宽屏排版与使用边界字段%s" % (
+        "✓" if good else "✗", "" if good else "，缺少宽屏排版或使用边界字段"))
     print("\n测试%s" % ("全部通过" if ok_all else "有失败"))
     return 0 if ok_all else 1
 
