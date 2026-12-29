@@ -96,9 +96,10 @@ python3 tests/run_tests.py            # 一条命令运行全部测试
 页眉大标题与印章可选用开源书法字体，正文仍保持宋体。这些说明不参与自动判定，也不改动现有自动检查阈值。
 
 - **适用范围**：仅用于页眉 `h1` 大标题和 `.seal` 印章。正文、标签、表格与数字继续保持宋体，保证整页字体族总数仍 ≤ 2，符合现有自动检查。
-- **推荐来源与离线做法**：推荐开源字库「苏轼行书 Dongpo Calligraphy」（[github.com/gradetwo/sushi](https://github.com/gradetwo/sushi)），例如寒食行书常规体 `DongpoXingshu-Regular`，建议 `font-weight: 400`，避免浏览器伪加粗。离线单文件 HTML 可用 `pyftsubset` 仅裁剪标题与印章用字，生成几 KB 的 WOFF2，并以 `@font-face` + `data:font/woff2;base64,...` 内嵌。页面若有 CSP，需允许 `font-src data:`，并同步更新 `style-src` 哈希。
+- **推荐来源**：开源字库 [苏轼行书 Dongpo Calligraphy](https://github.com/gradetwo/sushi)，在线预览见 [sushi.wangda.today](https://sushi.wangda.today/)。例如寒食行书常规体 `DongpoXingshu-Regular`，建议 `font-weight: 400`，避免浏览器伪加粗。
+- **许可协议**：汉字部分遵循 Arphic PL 1999；拉丁字母与数字取自 DejaVu Serif。裁剪子集属于修改后的字体，需保留字体内部版权与许可声明。若对外公开分发页面，应一并附上对应子集文件与 `LICENSE`。本 MIT 仓库本身不收入第三方字体二进制文件。
+- **离线做法**：离线单文件 HTML 可用 `pyftsubset` 仅裁剪标题与印章用字，生成几 KB 的 WOFF2，并以 `@font-face` + `data:font/woff2;base64,...` 内嵌。页面若有 CSP，需允许 `font-src data:`，并同步更新 `style-src` 哈希。
 - **页脚备注**：使用该字体时，在页面最底部 `<footer>` 备注中写明简短字体出处，例如：`标题字体：开源「苏轼行书 Dongpo Calligraphy」（github.com/gradetwo/sushi，Arphic PL 1999）。`
-- **许可边界**：汉字部分遵循 Arphic Public License (1999)。裁剪子集属于修改后的字体，需保留字体内部版权与许可声明。若对外公开分发页面，应一并附上对应子集文件与 `LICENSE`。本 MIT 仓库本身不收入第三方字体二进制文件。
 
 ## 版本记录
 
