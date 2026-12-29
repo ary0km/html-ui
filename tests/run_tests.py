@@ -57,7 +57,7 @@ def main():
     ok_all &= good
     print("%s 推荐组件：模板与 base.css 含全部组件%s；rules.json 记录 %d 个" % (
         "✓" if good else "✗", "" if not missing else "，缺少 %s" % missing, len(rules.get("推荐组件", {}).get("组件", []))))
-    # LICENSE 须存在且含 MIT；rules.json 须含 v1.2.0 使用边界字段
+    # LICENSE 须存在且含 MIT；rules.json 须含 v1.2.0 使用边界字段与 v1.3.0 字体规范字段
     license_path = os.path.join(ROOT, "LICENSE")
     license_ok = os.path.isfile(license_path)
     license_text = open(license_path, encoding="utf-8").read() if license_ok else ""
@@ -85,6 +85,27 @@ def main():
     ok_all &= good
     print("%s 使用边界：rules.json 含宽屏排版与使用边界字段%s" % (
         "✓" if good else "✗", "" if good else "，缺少宽屏排版或使用边界字段"))
+    # v1.3.0：标题书法字体离线嵌入规范与页脚出处
+    font_spec = bounds.get("标题书法字体") or {}
+    font_blob = " ".join(str(font_spec.get(k) or "") for k in (
+        "适用范围", "推荐来源", "离线做法", "页脚备注", "许可边界"))
+    need_font = [
+        rules.get("版本") == "1.3.0",
+        font_spec.get("适用范围"),
+        font_spec.get("推荐来源"),
+        font_spec.get("离线做法"),
+        font_spec.get("页脚备注"),
+        font_spec.get("许可边界"),
+        "h1" in font_blob and ".seal" in font_blob,
+        "Dongpo" in font_blob and "sushi" in font_blob,
+        "pyftsubset" in font_blob and "WOFF2" in font_blob,
+        "footer" in font_blob and "Arphic" in font_blob,
+        "LICENSE" in font_blob,
+    ]
+    good = all(need_font)
+    ok_all &= good
+    print("%s 标题书法字体：rules.json 为 1.3.0 且含字体规范/出处字段%s" % (
+        "✓" if good else "✗", "" if good else "，缺少 1.3.0 字体规范或出处字段"))
     print("\n测试%s" % ("全部通过" if ok_all else "有失败"))
     return 0 if ok_all else 1
 
